@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Parcel &amp; Customer Care — Royal mail international courier service</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            ivory: {
+              bg: '#FBF9F5',
+              warm: '#F4EFE6',
+              line: '#E6DEC8',
+            },
+            crimson: {
+              primary: '#8B1E24',
+              deep: '#6D1419',
+              dark: '#4B0C10',
+            },
+            gold: {
+              accent: '#B8862D',
+              light: '#D4A853',
+              tint: '#FDF7EA',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4EFE6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CFC3AC;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B8862D;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.7; }
+    }
+    .pulse-dot {
+      animation: pulseDot 2s infinite ease-in-out;
+    }
+
+    /* Clean official receipt printing */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #customer-receipt-card, #customer-receipt-card * {
+        visibility: visible;
+      }
+      #customer-receipt-card {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 16px !important;
+        margin: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-ivory-bg text-slate-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Shared SVG Gradients & Heraldic Crest Symbol -->
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <linearGradient id="rmicsCrimsonCrestGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#8B1E24" />
+        <stop offset="100%" stop-color="#6D1419" />
+      </linearGradient>
+      <linearGradient id="rmicsBurnishedGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#D4A853" />
+        <stop offset="100%" stop-color="#B8862D" />
+      </linearGradient>
+    </defs>
+    <symbol id="rmics-heraldic-crest" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="29" fill="url(#rmicsCrimsonCrestGrad)" stroke="url(#rmicsBurnishedGoldGrad)" stroke-width="2.5" />
+      <circle cx="32" cy="32" r="24" stroke="#D4A853" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3 2" fill="none" />
+      <path d="M16 24L23 18L32 23L41 18L48 24L44 30H20L16 24Z" fill="#D4A853" />
+      <path d="M13 42C22 33 42 33 51 42" stroke="#FBF9F5" stroke-width="2" stroke-linecap="round" fill="none" />
+      <path d="M25 35L32 45L39 35" stroke="#D4A853" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    </symbol>
+  </svg>
+
+  <!-- Toast Banner Container (replaces native alert/confirm) -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none no-print"></div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP HEADER (CUSTOMER PORTAL ONLY: TRACK PARCEL & CUSTOMER CARE)       -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-crimson-deep/95 backdrop-blur border-b border-gold-accent/40 text-white shadow-lg no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-2 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity with Shared Heraldic Crest -->
+      <a href="#track-section" class="flex items-center gap-3 min-w-0 group">
+        <svg class="w-11 h-11 shrink-0 transition-transform group-hover:scale-105" aria-hidden="true">
+          <use href="#rmics-heraldic-crest" />
+        </svg>
+        <div class="truncate">
+          <p class="font-display text-base sm:text-lg font-bold tracking-tight text-white truncate">Royal mail international courier service</p>
+          <p class="text-[11px] font-mono text-gold-light truncate">1850 Main Street, Suite 400, Sarasota, FL 34236 • +1 (941) 555-0194</p>
+        </div>
+      </a>
+
+      <!-- Customer Navigation & Sync Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <span id="header-sync-status"
+          class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-crimson-dark border border-gold-accent/35 text-[11px] font-mono text-emerald-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Live Sync Active</span>
+        </span>
+
+        <button type="button" id="manual-sync-btn"
+          class="px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold text-gold-light bg-crimson-dark hover:bg-crimson-primary border border-gold-accent/40 transition flex items-center gap-1.5 cursor-pointer"
+          title="Synchronize shipments and customer care messages">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Sync Now</span>
+        </button>
+
+        <a href="#track-section"
+          class="px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-crimson-primary hover:bg-crimson-dark border border-gold-accent/30 transition">
+          Track Parcel
+        </a>
+        <a href="#care-section"
+          class="px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-crimson-dark bg-gold-light hover:bg-gold-accent hover:text-white shadow-sm transition">
+          Customer Care
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- HERO & INSTANT TRACKING SEARCH WITH AIR-MAIL ROUTE MOTIF              -->
+  <!-- ===================================================================== -->
+  <section id="track-section" class="relative overflow-hidden bg-gradient-to-br from-crimson-dark via-crimson-primary to-crimson-deep text-white pt-10 pb-16 sm:pt-14 sm:pb-20 px-4 sm:px-6 lg:px-8 border-b border-gold-accent/40 no-print">
+    <!-- Subtle Air-Mail Route & Seal SVG Graphic Motif -->
+    <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-20" viewBox="0 0 1200 420" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M-40 330C210 140 520 90 820 195C985 252 1105 170 1240 85" stroke="#D4A853" stroke-width="2" stroke-dasharray="7 7" />
+      <path d="M80 370C340 250 610 230 910 295C1035 322 1135 280 1220 220" stroke="#FBF9F5" stroke-width="1.2" stroke-opacity="0.45" />
+      <!-- Wax / Air-Mail Seal Emblem on Right -->
+      <g transform="translate(990, 56)">
+        <circle cx="64" cy="64" r="56" stroke="#D4A853" stroke-width="1.5" stroke-dasharray="4 3" />
+        <circle cx="64" cy="64" r="44" stroke="#D4A853" stroke-width="1" stroke-opacity="0.6" />
+        <path d="M36 52L48 41L64 50L80 41L92 52L85 63H43L36 52Z" fill="#D4A853" fill-opacity="0.7" />
+        <text x="64" y="82" text-anchor="middle" fill="#FBF9F5" font-size="9" font-family="JetBrains Mono, monospace" letter-spacing="2">SARASOTA • INTL</text>
+      </g>
+    </svg>
+
+    <div class="relative z-10 max-w-4xl mx-auto text-center space-y-5">
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-crimson-dark/80 border border-gold-accent/45 text-xs font-semibold text-gold-light">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+        <span>Live Checkpoint &amp; Customs Status Lookup</span>
+        <span class="text-ivory-warm/50">•</span>
+        <span id="hero-sync-timestamp" class="font-mono text-[11px] text-ivory-warm">Synced live</span>
+      </div>
+
+      <h1 class="font-display text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight leading-tight text-white">
+        Track Your International Parcel in Real Time
+      </h1>
+
+      <p class="text-sm sm:text-base text-ivory-warm/90 max-w-2xl mx-auto leading-relaxed">
+        Enter your tracking number from <strong>Royal mail international courier service</strong> to inspect live scan checkpoints, estimated delivery, and your official parcel receipt.
+      </p>
+
+      <!-- Tracking Input Box -->
+      <form id="tracking-search-form" class="mt-6 bg-white p-2 sm:p-2.5 rounded-2xl shadow-2xl border border-gold-accent/50 max-w-2xl mx-auto flex flex-col sm:flex-row gap-2">
+        <div class="relative flex-1">
+          <svg class="w-5 h-5 text-crimson-primary absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input id="tracking-number-input" type="text" required autocomplete="off"
+            placeholder="Enter tracking number (e.g., RMIC-84920145)"
+            class="w-full pl-11 pr-4 py-3 rounded-xl bg-ivory-bg focus:bg-white text-slate-900 placeholder-slate-400 font-mono text-sm sm:text-base font-semibold uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-gold-accent/40 transition" />
+        </div>
+        <button type="submit"
+          class="px-6 py-3 rounded-xl bg-crimson-primary hover:bg-crimson-deep active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2 shrink-0 cursor-pointer">
+          <span>Track Shipment</span>
+          <svg class="w-4 h-4 text-gold-light" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </form>
+
+      <!-- Quick Sample Tracking Pills -->
+      <div class="pt-2 flex flex-wrap items-center justify-center gap-2 text-xs">
+        <span class="text-ivory-warm/80 font-medium">Sample Tracking IDs:</span>
+        <button type="button" data-sample-code="RMIC-84920145"
+          class="sample-pill px-3 py-1 rounded-full bg-crimson-dark/80 hover:bg-crimson-dark text-white font-mono font-semibold border border-gold-accent/35 transition cursor-pointer">
+          RMIC-84920145 <span class="font-sans text-[11px] text-gold-light ml-1">(In Transit)</span>
+        </button>
+        <button type="button" data-sample-code="RMIC-51093824"
+          class="sample-pill px-3 py-1 rounded-full bg-crimson-dark/80 hover:bg-crimson-dark text-white font-mono font-semibold border border-gold-accent/35 transition cursor-pointer">
+          RMIC-51093824 <span class="font-sans text-[11px] text-gold-light ml-1">(Customs)</span>
+        </button>
+        <button type="button" data-sample-code="RMIC-77319062"
+          class="sample-pill px-3 py-1 rounded-full bg-crimson-dark/80 hover:bg-crimson-dark text-white font-mono font-semibold border border-gold-accent/35 transition cursor-pointer">
+          RMIC-77319062 <span class="font-sans text-[11px] text-emerald-300 ml-1">(Delivered)</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT: SHIPMENT RESULT + CUSTOMER CARE PORTAL                -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 -mt-8 pb-14 space-y-12">
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- 1. SHIPMENT TRACKING RESULT CONTAINER                               -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="tracking-result-wrapper" aria-live="polite">
+      <!-- Not Found State -->
+      <div id="tracking-not-found" class="hidden bg-white rounded-2xl border border-crimson-primary/30 shadow-xl p-6 sm:p-8 text-center space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-gold-tint text-crimson-primary border border-gold-accent/40 flex items-center justify-center mx-auto">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <h2 class="font-display text-xl font-bold text-slate-900">Tracking Number Not Found</h2>
+        <p id="not-found-detail" class="text-sm text-slate-600 max-w-md mx-auto">
+          We could not locate a shipment matching that tracking ID. Double-check the code or message Customer Care below for assistance.
+        </p>
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+          <button type="button" data-sample-code="RMIC-84920145"
+            class="sample-pill px-4 py-2 rounded-xl bg-ivory-warm hover:bg-ivory-line text-slate-900 border border-ivory-line text-xs font-semibold transition cursor-pointer">
+            Try Sample RMIC-84920145
+          </button>
+          <a href="#care-section"
+            class="px-4 py-2 rounded-xl bg-crimson-primary hover:bg-crimson-deep text-white text-xs font-semibold transition">
+            Text Customer Care
+          </a>
+        </div>
+      </div>
+
+      <!-- Active Shipment Details Card -->
+      <div id="tracking-result-card" class="bg-white rounded-2xl border border-ivory-line shadow-xl overflow-hidden">
+        <!-- Top Status Banner -->
+        <div class="bg-crimson-deep text-white px-5 py-5 sm:px-7 flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-gold-accent/35">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-gold-light">Tracking Number</span>
+              <span id="res-tracking-code" class="font-mono text-lg sm:text-xl font-extrabold text-white tracking-wider">RMIC-84920145</span>
+              <span id="res-status-badge" class="px-3 py-1 rounded-full text-xs font-bold border">In Transit</span>
+            </div>
+            <p id="res-route-summary" class="text-xs sm:text-sm text-ivory-warm/90"></p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0 no-print">
+            <button type="button" id="view-receipt-btn"
+              class="px-4 py-2.5 rounded-xl bg-white hover:bg-gold-tint text-crimson-dark border border-gold-accent/50 text-xs sm:text-sm font-bold shadow transition flex items-center gap-1.5 cursor-pointer">
+              <svg class="w-4 h-4 text-crimson-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span>View / Print Receipt</span>
+            </button>
+
+            <button type="button" id="ask-about-parcel-btn"
+              class="px-4 py-2.5 rounded-xl bg-crimson-primary hover:bg-crimson-dark text-white border border-gold-accent/40 text-xs sm:text-sm font-bold shadow transition cursor-pointer">
+              Text Care About Parcel
+            </button>
+          </div>
+        </div>
+
+        <!-- Visual Progress Stepper -->
+        <div class="px-5 py-5 sm:px-7 bg-ivory-warm/70 border-b border-ivory-line">
+          <div id="res-progress-steps" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center"></div>
+        </div>
+
+        <!-- Shipment Summary & Chronological Scan Checkpoints -->
+        <div class="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-7">
+          <!-- Left Info Column (5 cols) -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-4 rounded-xl bg-ivory-bg border border-ivory-line space-y-2.5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-crimson-primary">Shipment &amp; Cargo Details</h3>
+              <div class="grid grid-cols-2 gap-3 text-xs">
+                <div>
+                  <p class="text-slate-500">Service Mode</p>
+                  <p id="res-service" class="font-bold text-slate-900 mt-0.5"></p>
+                </div>
+                <div>
+                  <p class="text-slate-500">Est. Delivery</p>
+                  <p id="res-eta" class="font-bold text-crimson-deep mt-0.5"></p>
+                </div>
+                <div>
+                  <p class="text-slate-500">Weight</p>
+                  <p id="res-weight" class="font-mono font-semibold text-slate-800 mt-0.5"></p>
+                </div>
+                <div>
+                  <p class="text-slate-500">Declared Value</p>
+                  <p id="res-declared" class="font-mono font-semibold text-slate-800 mt-0.5"></p>
+                </div>
+              </div>
+              <div class="pt-2 border-t border-ivory-line text-xs">
+                <p class="text-slate-500">Package Description</p>
+                <p id="res-description" class="font-medium text-slate-800 mt-0.5"></p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-ivory-bg border border-ivory-line space-y-3 text-xs">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-crimson-primary">Origin &amp; Destination</h3>
+              <div>
+                <p class="text-[11px] font-semibold text-slate-500 uppercase">Origin Hub</p>
+                <p id="res-origin" class="font-semibold text-slate-900 mt-0.5"></p>
+                <p id="res-sender" class="text-slate-600"></p>
+              </div>
+              <div class="pt-2.5 border-t border-ivory-line">
+                <p class="text-[11px] font-semibold text-slate-500 uppercase">Destination</p>
+                <p id="res-destination" class="font-semibold text-slate-900 mt-0.5"></p>
+                <p id="res-receiver" class="text-slate-600"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Scan Checkpoints Timeline (7 cols) -->
+          <div class="lg:col-span-7">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-display text-lg font-bold text-slate-900">Scan Checkpoints &amp; Transit History</h3>
+              <span id="res-checkpoint-count" class="font-mono text-xs font-semibold text-slate-500"></span>
+            </div>
+            <div id="res-checkpoints-timeline" class="relative border-l-2 border-gold-accent/60 ml-2.5 space-y-4 pl-5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- 2. CUSTOMER CARE MESSAGING PORTAL & DIRECT CONTACT CARD             -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="care-section" class="scroll-mt-20 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-gold-tint text-crimson-primary border border-gold-accent/45 mb-1.5">
+            24/7 Customer Support Desk
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Message Customer Care</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Send a message directly to our support desk. Messages sync live with our dispatch team and replies appear right in your thread.
+          </p>
+        </div>
+
+        <!-- Prominent Customer Care Call / Contact Card -->
+        <div class="bg-white rounded-2xl border border-gold-accent/50 px-4 py-3 shadow-sm flex items-center gap-3.5 shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-crimson-primary/10 border border-gold-accent/40 text-crimson-primary flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+          </div>
+          <div class="text-xs">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-gold-accent">Customer Care Hotline</p>
+            <a href="tel:+19415550194" class="font-mono text-sm font-extrabold text-crimson-primary hover:text-crimson-deep">+1 (941) 555-0194</a>
+            <p class="text-[11px] text-slate-600">royalmailinternationalcourie@gmail.com</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left: Send a New Text / Message Form (5 cols) -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-ivory-line shadow-lg p-5 sm:p-6">
+          <h3 class="font-display text-xl font-bold text-slate-900">Send a Text to Customer Care</h3>
+          <p class="text-xs text-slate-500 mt-0.5 mb-4">Include your tracking number to link your inquiry directly to your shipment.</p>
+
+          <form id="customer-care-form" class="space-y-3.5">
+            <div>
+              <label for="care-name" class="block text-xs font-semibold text-slate-700 mb-1">Your Full Name *</label>
+              <input id="care-name" type="text" required placeholder="e.g., Amara Okafor"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-ivory-bg border border-ivory-line focus:bg-white focus:border-crimson-primary focus:ring-2 focus:ring-gold-accent/25 outline-none text-sm" />
+            </div>
+
+            <div>
+              <label for="care-contact" class="block text-xs font-semibold text-slate-700 mb-1">Email or Phone Number *</label>
+              <input id="care-contact" type="text" required placeholder="name@example.com or +1 (941) 555-0199"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-ivory-bg border border-ivory-line focus:bg-white focus:border-crimson-primary focus:ring-2 focus:ring-gold-accent/25 outline-none text-sm" />
+            </div>
+
+            <div>
+              <label for="care-tracking" class="block text-xs font-semibold text-slate-700 mb-1">Tracking Number (Optional)</label>
+              <input id="care-tracking" type="text" placeholder="e.g., RMIC-84920145"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-ivory-bg border border-ivory-line focus:bg-white focus:border-crimson-primary focus:ring-2 focus:ring-gold-accent/25 outline-none text-sm font-mono uppercase" />
+            </div>
+
+            <div>
+              <label for="care-message" class="block text-xs font-semibold text-slate-700 mb-1">Your Message *</label>
+              <textarea id="care-message" rows="4" required placeholder="Write your text message to customer care..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-ivory-bg border border-ivory-line focus:bg-white focus:border-crimson-primary focus:ring-2 focus:ring-gold-accent/25 outline-none text-sm resize-y"></textarea>
+            </div>
+
+            <button type="submit"
+              class="w-full py-3 px-4 rounded-xl bg-crimson-primary hover:bg-crimson-deep active:scale-[0.99] text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+              <svg class="w-4 h-4 text-gold-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+              </svg>
+              <span>Send Message to Customer Care</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Right: Live Conversation Thread & Replies (7 cols) -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-ivory-line shadow-lg overflow-hidden flex flex-col min-h-[440px]">
+          <!-- Thread Selector / Header -->
+          <div class="px-5 py-4 bg-ivory-warm border-b border-ivory-line flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <h3 class="font-display text-lg font-bold text-slate-900">Support Conversation Thread</h3>
+              <p id="care-thread-subtitle" class="text-xs text-slate-600">View your sent texts and customer care replies below.</p>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <label for="care-thread-select" class="sr-only">Select Conversation Thread</label>
+              <select id="care-thread-select"
+                class="px-3 py-1.5 rounded-xl bg-white border border-ivory-line text-xs font-semibold text-slate-800 focus:border-crimson-primary outline-none max-w-[240px]">
+              </select>
+            </div>
+          </div>
+
+          <!-- Messages Feed -->
+          <div id="care-messages-list" class="flex-1 p-5 space-y-3.5 overflow-y-auto max-h-[340px] bg-ivory-bg/60"></div>
+
+          <!-- Follow-up Text Bar -->
+          <form id="care-followup-form" class="p-3.5 sm:p-4 bg-white border-t border-ivory-line flex items-center gap-2">
+            <input id="care-followup-input" type="text" required placeholder="Type a follow-up text in this conversation..."
+              class="flex-1 px-3.5 py-2.5 rounded-xl bg-ivory-bg border border-ivory-line focus:bg-white focus:border-crimson-primary outline-none text-sm" />
+            <button type="submit"
+              class="px-4 py-2.5 rounded-xl bg-crimson-primary hover:bg-crimson-deep text-white text-xs sm:text-sm font-bold transition shrink-0 cursor-pointer">
+              Send Text
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- OFFICIAL CUSTOMER PARCEL RECEIPT MODAL (VIEW & PRINT)                -->
+  <!-- ===================================================================== -->
+  <div id="customer-receipt-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-[1px] flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div id="customer-receipt-card" class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-ivory-line overflow-hidden my-auto">
+      <div class="bg-crimson-deep text-white px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b-2 border-gold-accent">
+        <div class="flex items-center gap-3">
+          <svg class="w-11 h-11 shrink-0" aria-hidden="true">
+            <use href="#rmics-heraldic-crest" />
+          </svg>
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-gold-accent/20 text-gold-light border border-gold-accent/45 mb-1">
+              Official Parcel Receipt
+            </span>
+            <h3 class="font-display text-lg font-bold tracking-tight">Royal mail international courier service</h3>
+            <p class="text-xs text-ivory-warm/90">1850 Main Street, Suite 400, Sarasota, FL 34236</p>
+            <p class="text-xs font-mono text-gold-light">+1 (941) 555-0194 • royalmailinternationalcourie@gmail.com</p>
+          </div>
+        </div>
+        <div class="sm:text-right">
+          <p class="text-[11px] font-mono uppercase tracking-wider text-ivory-warm/75">Tracking ID</p>
+          <p id="rcpt-code" class="font-mono text-lg font-extrabold text-gold-light"></p>
+          <p id="rcpt-issued" class="text-xs text-ivory-warm/90 mt-0.5"></p>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-5 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-3.5 rounded-xl bg-ivory-bg border border-ivory-line space-y-1 text-xs">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-gold-accent">Sender</p>
+            <p id="rcpt-sender-name" class="font-bold text-slate-900 text-sm"></p>
+            <p id="rcpt-sender-contact" class="text-slate-600"></p>
+            <p id="rcpt-origin" class="text-slate-600 pt-1 border-t border-ivory-line"></p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-ivory-bg border border-ivory-line space-y-1 text-xs">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-gold-accent">Recipient</p>
+            <p id="rcpt-receiver-name" class="font-bold text-slate-900 text-sm"></p>
+            <p id="rcpt-receiver-contact" class="text-slate-600"></p>
+            <p id="rcpt-destination" class="text-slate-800 font-medium pt-1 border-t border-ivory-line"></p>
+          </div>
+        </div>
+
+        <div class="border border-ivory-line rounded-xl overflow-hidden">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead class="bg-ivory-warm text-slate-600 text-[11px] uppercase font-bold border-b border-ivory-line">
+              <tr>
+                <th class="py-2.5 px-4">Service &amp; Package</th>
+                <th class="py-2.5 px-4">Weight</th>
+                <th class="py-2.5 px-4">Declared Value</th>
+                <th class="py-2.5 px-4 text-right">Shipping Fee</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-ivory-line">
+              <tr>
+                <td class="py-3 px-4">
+                  <p id="rcpt-service" class="font-bold text-slate-900"></p>
+                  <p id="rcpt-desc" class="text-xs text-slate-600"></p>
+                </td>
+                <td id="rcpt-weight" class="py-3 px-4 font-mono text-slate-700 font-medium"></td>
+                <td id="rcpt-declared" class="py-3 px-4 font-mono text-slate-700 font-medium"></td>
+                <td id="rcpt-fee" class="py-3 px-4 text-right font-mono font-extrabold text-slate-900"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pt-3 border-t border-ivory-line flex flex-wrap items-center justify-between gap-2 no-print">
+          <button type="button" id="print-customer-receipt-btn"
+            class="px-4 py-2.5 rounded-xl bg-crimson-primary hover:bg-crimson-deep text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Print / Save Receipt
+          </button>
+          <button type="button" id="close-customer-receipt-btn"
+            class="px-4 py-2.5 rounded-xl bg-ivory-warm hover:bg-ivory-line text-slate-800 text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER (HUB ADDRESS, PHONE, EMAIL & CUSTOMER LINKS ONLY)              -->
+  <!-- ===================================================================== -->
+  <footer class="bg-crimson-dark text-ivory-warm border-t border-gold-accent/40 py-8 px-4 sm:px-6 lg:px-8 text-xs no-print">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="space-y-2">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-8 h-8 shrink-0" aria-hidden="true">
+            <use href="#rmics-heraldic-crest" />
+          </svg>
+          <p class="font-display text-base font-bold text-white">Royal mail international courier service</p>
+        </div>
+        <p class="text-ivory-warm/80 leading-relaxed">
+          International air, priority road, and ocean logistics hub serving global recipients with live checkpoint visibility.
+        </p>
+      </div>
+
+      <div class="space-y-1">
+        <p class="font-bold uppercase tracking-wider text-gold-light text-[11px]">Sarasota Hub &amp; Care Line</p>
+        <p class="text-white font-medium">1850 Main Street, Suite 400, Sarasota, FL 34236</p>
+        <p class="font-mono text-gold-light">Phone: +1 (941) 555-0194</p>
+        <p class="text-ivory-warm/90">Email: royalmailinternationalcourie@gmail.com</p>
+      </div>
+
+      <div class="space-y-1.5 md:text-right">
+        <p class="font-bold uppercase tracking-wider text-gold-light text-[11px]">Customer Services</p>
+        <div class="flex md:justify-end gap-4 font-semibold text-white">
+          <a href="#track-section" class="hover:text-gold-light transition">Track Parcel</a>
+          <a href="#care-section" class="hover:text-gold-light transition">Contact Customer Care</a>
+        </div>
+        <p class="text-[11px] text-ivory-warm/70 pt-1">
+          Customer tracking &amp; support portal.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: TRACKING, CUSTOMER CARE & TWO-WAY REAL-TIME SYNC         -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const SHARED_STATE_KEY = 'rmics_portal_state_v1';
+      const LIVE_SYNC_CHANNEL = 'rmics_live_sync_v1';
+
+      const COMPANY_NAME = 'Royal mail international courier service';
+      const SUPPORT_EMAIL = 'royalmailinternationalcourie@gmail.com';
+      const HUB_ADDRESS = '1850 Main Street, Suite 400, Sarasota, FL 34236';
+      const CARE_PHONE = '+1 (941) 555-0194';
+
+      const PIPELINE_STAGES = [
+        'Picked Up',
+        'In Transit',
+        'Customs Clearance',
+        'Out for Delivery',
+        'Delivered',
+      ];
+
+      function createSeedState() {
+        return {
+          updatedAt: new Date().toISOString(),
+          shipments: [
+            {
+              id: 'shp-1001',
+              trackingNumber: 'RMIC-84920145',
+              senderName: 'Jonathan Mercer',
+              senderEmail: 'j.mercer@sarasotatrade.com',
+              senderPhone: '+1 (941) 555-0148',
+              originHub: HUB_ADDRESS,
+              receiverName: 'Amara Okafor',
+              receiverEmail: 'amara.okafor@londonmail.co.uk',
+              receiverPhone: '+44 20 7946 0821',
+              destinationAddress: '42 Canary Wharf Rd, London E14 5AB, United Kingdom',
+              serviceType: 'Air Express',
+              estimatedDelivery: 'Dec 19, 2026',
+              weightKg: 3.5,
+              declaredValue: 450.00,
+              shippingFee: 125.00,
+              status: 'In Transit',
+              description: 'Certified Commercial Documents & Sample Kit',
+              createdAt: 'Dec 14, 2026 • 09:30 AM EST',
+              receiptSent: true,
+              checkpoints: [
+                {
+                  timestamp: 'Dec 14, 2026 • 09:30 AM EST',
+                  location: HUB_ADDRESS,
+                  status: 'Picked Up',
+                  note: 'Parcel registered and accepted at Sarasota Hub.'
+                },
+                {
+                  timestamp: 'Dec 15, 2026 • 04:15 PM EST',
+                  location: 'Miami International Air Gateway, FL, USA',
+                  status: 'In Transit',
+                  note: 'Departed on international air express corridor.'
+                }
+              ]
+            },
+            {
+              id: 'shp-1002',
+              trackingNumber: 'RMIC-51093824',
+              senderName: 'Claire Beaumont',
+              senderEmail: 'claire@gulfcoastatelier.com',
+              senderPhone: '+1 (941) 555-0177',
+              originHub: HUB_ADDRESS,
+              receiverName: 'Lucas Lindqvist',
+              receiverEmail: 'lucas.lindqvist@nordicmail.se',
+              receiverPhone: '+46 8 501 244 10',
+              destinationAddress: 'Sveavagen 88, 113 59 Stockholm, Sweden',
+              serviceType: 'Road / Priority',
+              estimatedDelivery: 'Dec 21, 2026',
+              weightKg: 6.2,
+              declaredValue: 820.00,
+              shippingFee: 185.00,
+              status: 'Customs Clearance',
+              description: 'Precision Optical Instruments',
+              createdAt: 'Dec 12, 2026 • 02:10 PM EST',
+              receiptSent: true,
+              checkpoints: [
+                {
+                  timestamp: 'Dec 12, 2026 • 02:10 PM EST',
+                  location: HUB_ADDRESS,
+                  status: 'Picked Up',
+                  note: 'Scanned and manifested at Sarasota origin hub.'
+                },
+                {
+                  timestamp: 'Dec 15, 2026 • 11:05 AM CET',
+                  location: 'European Import Customs Facility',
+                  status: 'Customs Clearance',
+                  note: 'Undergoing standard import customs verification.'
+                }
+              ]
+            },
+            {
+              id: 'shp-1003',
+              trackingNumber: 'RMIC-77319062',
+              senderName: 'David Kowalski',
+              senderEmail: 'dkowalski@suncoastparts.io',
+              senderPhone: '+1 (941) 555-0133',
+              originHub: HUB_ADDRESS,
+              receiverName: 'Hannah Patel',
+              receiverEmail: 'hannah.patel@torontoexpress.ca',
+              receiverPhone: '+1 (416) 555-0199',
+              destinationAddress: '215 Spadina Ave, Suite 300, Toronto, ON M5T 2C7, Canada',
+              serviceType: 'Air Express',
+              estimatedDelivery: 'Dec 11, 2026',
+              weightKg: 1.8,
+              declaredValue: 210.00,
+              shippingFee: 78.00,
+              status: 'Delivered',
+              description: 'Replacement Hardware Module',
+              createdAt: 'Dec 09, 2026 • 11:00 AM EST',
+              receiptSent: true,
+              checkpoints: [
+                {
+                  timestamp: 'Dec 09, 2026 • 11:00 AM EST',
+                  location: HUB_ADDRESS,
+                  status: 'Picked Up',
+                  note: 'Accepted at Sarasota Hub.'
+                },
+                {
+                  timestamp: 'Dec 11, 2026 • 01:40 PM EST',
+                  location: 'Toronto, ON, Canada',
+                  status: 'Delivered',
+                  note: 'Delivered and signed at recipient address.'
+                }
+              ]
+            }
+          ],
+          careThreads: [
+            {
+              id: 'thr-1',
+              customerName: 'Amara Okafor',
+              customerEmail: 'amara.okafor@londonmail.co.uk',
+              trackingNumber: 'RMIC-84920145',
+              resolved: false,
+              unreadCount: 0,
+              messages: [
+                {
+                  id: 'm-101',
+                  sender: 'customer',
+                  text: 'Hello Customer Care, could you confirm my estimated arrival window for RMIC-84920145?',
+                  time: 'Dec 16, 09:15 AM'
+                },
+                {
+                  id: 'm-102',
+                  sender: 'admin',
+                  text: 'Hello Amara! Your parcel RMIC-84920145 is in transit via Air Express with estimated delivery on Dec 19, 2026.',
+                  time: 'Dec 16, 09:24 AM'
+                }
+              ]
+            }
+          ]
+        };
+      }
+
+      // BroadcastChannel setup for instant cross-tab / cross-portal communication
+      let syncChannel = null;
+      try {
+        if ('BroadcastChannel' in window) {
+          syncChannel = new BroadcastChannel(LIVE_SYNC_CHANNEL);
+        }
+      } catch (err) {
+        console.warn('BroadcastChannel not available:', err);
+      }
+
+      function normalizeState(raw) {
+        const seed = createSeedState();
+        if (!raw || typeof raw !== 'object') return seed;
+        return {
+          updatedAt: raw.updatedAt || new Date().toISOString(),
+          shipments: Array.isArray(raw.shipments) ? raw.shipments : seed.shipments,
+          careThreads: Array.isArray(raw.careThreads)
+            ? raw.careThreads
+            : Array.isArray(raw.threads)
+              ? raw.threads
+              : seed.careThreads,
+        };
+      }
+
+      function readSharedState() {
+        try {
+          const existingRaw = localStorage.getItem(SHARED_STATE_KEY);
+          if (existingRaw === null) {
+            const initial = createSeedState();
+            localStorage.setItem(SHARED_STATE_KEY, JSON.stringify(initial));
+            return initial;
+          }
+          return normalizeState(JSON.parse(existingRaw));
+        } catch (err) {
+          console.error('Error reading shared state:', err);
+          return createSeedState();
+        }
+      }
+
+      function writeSharedState(nextState, eventType = 'CUSTOMER_SYNC') {
+        const payload = {
+          updatedAt: new Date().toISOString(),
+          shipments: nextState.shipments,
+          careThreads: nextState.careThreads,
+        };
+        try {
+          localStorage.setItem(SHARED_STATE_KEY, JSON.stringify(payload));
+          if (syncChannel) {
+            syncChannel.postMessage({
+              type: eventType,
+              source: 'customer-portal',
+              sentAt: Date.now(),
+              state: payload,
+            });
+          }
+        } catch (err) {
+          console.error('Error writing shared state:', err);
+        }
+        return payload;
+      }
+
+      let portalState = readSharedState();
+      let currentTrackedShipment = portalState.shipments[0] || null;
+      let activeThreadId = portalState.careThreads[0] ? portalState.careThreads[0].id : null;
+      let lastObservedSignature = JSON.stringify(portalState);
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const palette = {
+          success: 'bg-emerald-900 text-white border-emerald-700',
+          error: 'bg-rose-900 text-white border-rose-700',
+          info: 'bg-crimson-deep text-white border-gold-accent/45',
+        };
+        const el = document.createElement('div');
+        el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-medium transition-all ${palette[type] || palette.info}`;
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-1');
+          setTimeout(() => el.remove(), 250);
+        }, 3200);
+      }
+
+      function formatNowShort() {
+        return new Date().toLocaleString('en-US', {
+          month: 'short',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+        });
+      }
+
+      function updateSyncBadgeText(label) {
+        const timeStr = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        const heroEl = document.getElementById('hero-sync-timestamp');
+        const headEl = document.getElementById('header-sync-status');
+        if (heroEl) heroEl.textContent = label || `Synced ${timeStr}`;
+        if (headEl) {
+          headEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>${escapeHtml(label || `Live Sync • ${timeStr}`)}</span>`;
+        }
+      }
+
+      function getStatusBadgeClasses(status) {
+        switch (status) {
+          case 'Delivered':
+            return 'bg-emerald-100 text-emerald-900 border-emerald-300';
+          case 'Out for Delivery':
+            return 'bg-indigo-100 text-indigo-900 border-indigo-300';
+          case 'Customs Clearance':
+            return 'bg-amber-100 text-amber-900 border-amber-300';
+          case 'In Transit':
+            return 'bg-sky-100 text-sky-900 border-sky-300';
+          case 'Picked Up':
+            return 'bg-gold-tint text-crimson-primary border-gold-accent/50';
+          default:
+            return 'bg-ivory-warm text-slate-800 border-ivory-line';
+        }
+      }
+
+      // -------------------------------------------------------------------
+      // Parcel Tracking Lookup & Visual Timeline Render
+      // -------------------------------------------------------------------
+      const trackForm = document.getElementById('tracking-search-form');
+      const trackInput = document.getElementById('tracking-number-input');
+      const resultCard = document.getElementById('tracking-result-card');
+      const notFoundCard = document.getElementById('tracking-not-found');
+
+      function renderShipment(shipment) {
+        if (!shipment) {
+          resultCard.classList.add('hidden');
+          notFoundCard.classList.remove('hidden');
+          return;
+        }
+
+        currentTrackedShipment = shipment;
+        notFoundCard.classList.add('hidden');
+        resultCard.classList.remove('hidden');
+
+        document.getElementById('res-tracking-code').textContent = shipment.trackingNumber;
+        const badge = document.getElementById('res-status-badge');
+        badge.textContent = shipment.status;
+        badge.className = `px-3 py-1 rounded-full text-xs font-bold border ${getStatusBadgeClasses(shipment.status)}`;
+
+        document.getElementById('res-route-summary').textContent =
+          `${shipment.originHub || HUB_ADDRESS}  →  ${shipment.destinationAddress}`;
+
+        // Progress Stepper
+        const stepsContainer = document.getElementById('res-progress-steps');
+        const activeIndex = PIPELINE_STAGES.indexOf(shipment.status);
+        stepsContainer.innerHTML = PIPELINE_STAGES.map((stage, idx) => {
+          const completed = activeIndex >= 0 ? idx <= activeIndex : idx === 0;
+          const isCurrent = idx === activeIndex;
+          return `
+            <div class="p-2.5 rounded-xl border text-xs transition ${
+              isCurrent
+                ? 'bg-crimson-primary text-white border-gold-accent shadow-sm'
+                : completed
+                  ? 'bg-emerald-50 text-emerald-900 border-emerald-200'
+                  : 'bg-white text-slate-400 border-ivory-line'
+            }">
+              <p class="font-bold truncate">${escapeHtml(stage)}</p>
+              <p class="text-[10px] mt-0.5 ${isCurrent ? 'text-gold-light' : completed ? 'text-emerald-700' : 'text-slate-400'}">
+                ${isCurrent ? 'Current Stage' : completed ? 'Completed' : 'Upcoming'}
+              </p>
+            </div>
+          `;
+        }).join('');
+
+        // Details
+        document.getElementById('res-service').textContent = shipment.serviceType || 'Air Express';
+        document.getElementById('res-eta').textContent = shipment.estimatedDelivery || '3–7 Business Days';
+        document.getElementById('res-weight').textContent = `${shipment.weightKg ?? '—'} kg`;
+        document.getElementById('res-declared').textContent = `$${Number(shipment.declaredValue || 0).toFixed(2)} USD`;
+        document.getElementById('res-description').textContent = shipment.description || 'General International Parcel';
+
+        document.getElementById('res-origin').textContent = shipment.originHub || HUB_ADDRESS;
+        document.getElementById('res-sender').textContent = `Sender: ${shipment.senderName || 'Registered Sender'}`;
+        document.getElementById('res-destination').textContent = shipment.destinationAddress;
+        document.getElementById('res-receiver').textContent = `Recipient: ${shipment.receiverName || 'Registered Recipient'}`;
+
+        // Checkpoints
+        const ckpts = Array.isArray(shipment.checkpoints) ? [...shipment.checkpoints].reverse() : [];
+        document.getElementById('res-checkpoint-count').textContent = `${ckpts.length} scan event(s)`;
+        const timelineEl = document.getElementById('res-checkpoints-timeline');
+
+        if (ckpts.length === 0) {
+          timelineEl.innerHTML = `<p class="text-xs text-slate-500">Checkpoint history pending initial hub scan.</p>`;
+        } else {
+          timelineEl.innerHTML = ckpts.map((c, i) => `
+            <div class="relative p-3.5 rounded-xl border ${i === 0 ? 'bg-gold-tint/70 border-gold-accent/45' : 'bg-ivory-bg border-ivory-line'}">
+              <span class="w-3 h-3 rounded-full ${i === 0 ? 'bg-crimson-primary ring-4 ring-gold-accent/30' : 'bg-gold-accent'} absolute -left-[27px] top-4"></span>
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-xs font-bold text-slate-900">${escapeHtml(c.status)}</span>
+                <span class="font-mono text-[11px] font-medium text-slate-500">${escapeHtml(c.timestamp)}</span>
+              </div>
+              <p class="text-xs font-semibold text-crimson-deep mt-1">${escapeHtml(c.location)}</p>
+              <p class="text-xs text-slate-600 mt-0.5">${escapeHtml(c.note)}</p>
+            </div>
+          `).join('');
+        }
+      }
+
+      function lookupTracking(code, silentIfMissing = false) {
+        const clean = String(code || '').trim().toUpperCase();
+        trackInput.value = clean;
+        const match = portalState.shipments.find((s) => String(s.trackingNumber || '').toUpperCase() === clean);
+        if (!match) {
+          if (!silentIfMissing) {
+            document.getElementById('not-found-detail').textContent =
+              `No shipment found for tracking number "${clean}". Check your receipt or call ${CARE_PHONE} / message Customer Care.`;
+            renderShipment(null);
+          }
+          return;
+        }
+        renderShipment(match);
+      }
+
+      trackForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        lookupTracking(trackInput.value);
+      });
+
+      document.querySelectorAll('.sample-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const code = btn.dataset.sampleCode;
+          lookupTracking(code);
+          document.getElementById('track-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      document.getElementById('ask-about-parcel-btn').addEventListener('click', () => {
+        if (!currentTrackedShipment) return;
+        document.getElementById('care-tracking').value = currentTrackedShipment.trackingNumber;
+        document.getElementById('care-message').value =
+          `Hello Customer Care, I am checking on tracking number ${currentTrackedShipment.trackingNumber}.`;
+        document.getElementById('care-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById('care-message').focus();
+      });
+
+      // -------------------------------------------------------------------
+      // Customer Receipt Modal
+      // -------------------------------------------------------------------
+      const receiptModal = document.getElementById('customer-receipt-modal');
+
+      document.getElementById('view-receipt-btn').addEventListener('click', () => {
+        const s = currentTrackedShipment;
+        if (!s) return;
+
+        document.getElementById('rcpt-code').textContent = s.trackingNumber;
+        document.getElementById('rcpt-issued').textContent = `Issued: ${s.createdAt || 'On Registration'}`;
+        document.getElementById('rcpt-sender-name').textContent = s.senderName || '—';
+        document.getElementById('rcpt-sender-contact').textContent = s.senderEmail || s.senderPhone || '—';
+        document.getElementById('rcpt-origin').textContent = `Origin: ${s.originHub || HUB_ADDRESS}`;
+
+        document.getElementById('rcpt-receiver-name').textContent = s.receiverName || '—';
+        document.getElementById('rcpt-receiver-contact').textContent = s.receiverEmail || s.receiverPhone || '—';
+        document.getElementById('rcpt-destination').textContent = `Destination: ${s.destinationAddress}`;
+
+        document.getElementById('rcpt-service').textContent = s.serviceType || 'Air Express';
+        document.getElementById('rcpt-desc').textContent = s.description || 'International Parcel';
+        document.getElementById('rcpt-weight').textContent = `${s.weightKg ?? '—'} kg`;
+        document.getElementById('rcpt-declared').textContent = `$${Number(s.declaredValue || 0).toFixed(2)}`;
+        document.getElementById('rcpt-fee').textContent = `$${Number(s.shippingFee || 0).toFixed(2)}`;
+
+        receiptModal.classList.remove('hidden');
+      });
+
+      document.getElementById('print-customer-receipt-btn').addEventListener('click', () => window.print());
+      document.getElementById('close-customer-receipt-btn').addEventListener('click', () => receiptModal.classList.add('hidden'));
+
+      // -------------------------------------------------------------------
+      // Customer Care Messaging Thread Logic
+      // -------------------------------------------------------------------
+      const threadSelect = document.getElementById('care-thread-select');
+      const messagesList = document.getElementById('care-messages-list');
+      const careForm = document.getElementById('customer-care-form');
+      const followupForm = document.getElementById('care-followup-form');
+
+      function renderCareThreads() {
+        const threads = portalState.careThreads || [];
+
+        if (threads.length === 0) {
+          threadSelect.innerHTML = `<option value="">No conversations yet</option>`;
+          messagesList.innerHTML = `
+            <div class="h-full flex items-center justify-center text-xs text-slate-400 text-center p-6">
+              Send a message on the left or call ${escapeHtml(CARE_PHONE)} to reach Customer Care.
+            </div>
+          `;
+          return;
+        }
+
+        if (!threads.some((t) => t.id === activeThreadId)) {
+          activeThreadId = threads[0].id;
+        }
+
+        threadSelect.innerHTML = threads
+          .map((t) => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.customerName)}${t.trackingNumber ? ` (${escapeHtml(t.trackingNumber)})` : ''}</option>`)
+          .join('');
+        threadSelect.value = activeThreadId;
+
+        const currentThread = threads.find((t) => t.id === activeThreadId) || threads[0];
+        document.getElementById('care-thread-subtitle').textContent =
+          `${currentThread.customerName} • ${currentThread.customerEmail}${currentThread.trackingNumber ? ` • Tracking: ${currentThread.trackingNumber}` : ''}`;
+
+        messagesList.innerHTML = (currentThread.messages || [])
+          .map((m) => {
+            const isCustomer = m.sender === 'customer';
+            return `
+              <div class="flex ${isCustomer ? 'justify-end' : 'justify-start'}">
+                <div class="max-w-[82%] sm:max-w-[72%] rounded-2xl px-4 py-2.5 text-xs sm:text-sm shadow-sm ${
+                  isCustomer
+                    ? 'bg-crimson-primary text-white rounded-br-sm'
+                    : 'bg-white text-slate-800 border border-ivory-line rounded-bl-sm'
+                }">
+                  <p class="text-[10px] font-bold uppercase tracking-wider mb-1 ${isCustomer ? 'text-gold-light' : 'text-crimson-primary'}">
+                    ${isCustomer ? 'You' : 'Customer Care'}
+                  </p>
+                  <p class="leading-relaxed">${escapeHtml(m.text)}</p>
+                  <p class="font-mono text-[10px] mt-1 ${isCustomer ? 'text-ivory-warm/80' : 'text-slate-400'}">${escapeHtml(m.time)}</p>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        messagesList.scrollTop = messagesList.scrollHeight;
+      }
+
+      threadSelect.addEventListener('change', () => {
+        activeThreadId = threadSelect.value;
+        renderCareThreads();
+      });
+
+      careForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('care-name').value.trim();
+        const contact = document.getElementById('care-contact').value.trim();
+        const tracking = document.getElementById('care-tracking').value.trim().toUpperCase();
+        const msgText = document.getElementById('care-message').value.trim();
+        const now = formatNowShort();
+
+        portalState = readSharedState();
+        const threads = portalState.careThreads;
+
+        let existing = threads.find(
+          (t) => t.customerEmail.toLowerCase() === contact.toLowerCase() && (!tracking || t.trackingNumber === tracking)
+        );
+
+        if (existing) {
+          existing.messages.push({
+            id: 'm-' + Date.now(),
+            sender: 'customer',
+            text: msgText,
+            time: now,
+          });
+          existing.resolved = false;
+          existing.unreadCount = (existing.unreadCount || 0) + 1;
+          activeThreadId = existing.id;
+        } else {
+          const newThread = {
+            id: 'thr-' + Date.now(),
+            customerName: name,
+            customerEmail: contact,
+            trackingNumber: tracking,
+            resolved: false,
+            unreadCount: 1,
+            messages: [
+              {
+                id: 'm-' + Date.now(),
+                sender: 'customer',
+                text: msgText,
+                time: now,
+              },
+            ],
+          };
+          threads.unshift(newThread);
+          activeThreadId = newThread.id;
+        }
+
+        portalState = writeSharedState(portalState, 'CUSTOMER_CARE_MESSAGE');
+        lastObservedSignature = JSON.stringify(portalState);
+        document.getElementById('care-message').value = '';
+        renderCareThreads();
+        updateSyncBadgeText('Sent & Synced');
+        showToast('Your message was sent to Customer Care!', 'success');
+      });
+
+      followupForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('care-followup-input');
+        const text = input.value.trim();
+        if (!text) return;
+
+        portalState = readSharedState();
+        const threads = portalState.careThreads;
+        let thr = threads.find((t) => t.id === activeThreadId);
+
+        if (!thr) {
+          thr = {
+            id: 'thr-' + Date.now(),
+            customerName: 'Customer',
+            customerEmail: 'customer@portal.local',
+            trackingNumber: currentTrackedShipment ? currentTrackedShipment.trackingNumber : '',
+            resolved: false,
+            unreadCount: 1,
+            messages: [],
+          };
+          threads.unshift(thr);
+          activeThreadId = thr.id;
+        }
+
+        thr.messages.push({
+          id: 'm-' + Date.now(),
+          sender: 'customer',
+          text,
+          time: formatNowShort(),
+        });
+        thr.resolved = false;
+        thr.unreadCount = (thr.unreadCount || 0) + 1;
+
+        portalState = writeSharedState(portalState, 'CUSTOMER_CARE_FOLLOWUP');
+        lastObservedSignature = JSON.stringify(portalState);
+        input.value = '';
+        renderCareThreads();
+        updateSyncBadgeText('Sent & Synced');
+        showToast('Text sent to Customer Care.', 'success');
+      });
+
+      // -------------------------------------------------------------------
+      // Two-Way Real-Time Sync Engine (BroadcastChannel + storage + polling)
+      // -------------------------------------------------------------------
+      function applyIncomingState(nextRaw, notifyText = '') {
+        const nextNormalized = normalizeState(nextRaw);
+        const nextSig = JSON.stringify(nextNormalized);
+        if (nextSig === lastObservedSignature) {
+          updateSyncBadgeText();
+          return;
+        }
+
+        portalState = nextNormalized;
+        lastObservedSignature = nextSig;
+
+        const searchedCode = trackInput.value.trim().toUpperCase();
+        if (searchedCode) {
+          const found = portalState.shipments.find((s) => String(s.trackingNumber || '').toUpperCase() === searchedCode);
+          if (found) {
+            renderShipment(found);
+          } else if (currentTrackedShipment) {
+            const refreshedCurrent = portalState.shipments.find((s) => s.id === currentTrackedShipment.id);
+            if (refreshedCurrent) {
+              trackInput.value = refreshedCurrent.trackingNumber;
+              renderShipment(refreshedCurrent);
+            }
+          }
+        } else if (portalState.shipments[0]) {
+          trackInput.value = portalState.shipments[0].trackingNumber;
+          renderShipment(portalState.shipments[0]);
+        }
+
+        renderCareThreads();
+        updateSyncBadgeText();
+        if (notifyText) {
+          showToast(notifyText, 'info');
+        }
+      }
+
+      if (syncChannel) {
+        syncChannel.onmessage = (event) => {
+          const msg = event.data || {};
+          if (msg.source === 'customer-portal') return;
+          if (msg.state) {
+            try {
+              localStorage.setItem(SHARED_STATE_KEY, JSON.stringify(msg.state));
+            } catch (_) {}
+            applyIncomingState(msg.state, 'Live shipment & care update received.');
+          } else {
+            applyIncomingState(readSharedState(), 'Live portal update received.');
+          }
+        };
+      }
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === SHARED_STATE_KEY && e.newValue) {
+          try {
+            applyIncomingState(JSON.parse(e.newValue), 'Portal data updated.');
+          } catch (_) {
+            applyIncomingState(readSharedState());
+          }
+        }
+      });
+
+      function runManualSync() {
+        const fresh = readSharedState();
+        applyIncomingState(fresh, 'Portal synchronized.');
+        updateSyncBadgeText('Synced just now');
+      }
+
+      document.getElementById('manual-sync-btn').addEventListener('click', runManualSync);
+
+      // Periodic light polling every 3.5 seconds
+      setInterval(() => {
+        applyIncomingState(readSharedState());
+      }, 3500);
+
+      // Initial boot render
+      const initialCode = portalState.shipments[0] ? portalState.shipments[0].trackingNumber : 'RMIC-84920145';
+      trackInput.value = initialCode;
+      renderShipment(currentTrackedShipment || portalState.shipments[0] || null);
+      renderCareThreads();
+      updateSyncBadgeText('Live Sync Active');
+    })();
+  </script>
+</body>
+</html>
